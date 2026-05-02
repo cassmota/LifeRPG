@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cássio — O Guerreiro Visionário | Life RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060d;--bg2:#0f0e1a;--bg3:#181627;--bg4:#221f35;--gold:#c9a84c;--gold2:#e8c96b;--gold3:#f5e098;--red:#8b1a1a;--red2:#c0392b;--red3:#e74c3c;--blue2:#2980b9;--blue3:#5dade2;--green2:#27ae60;--green3:#2ecc71;--purple2:#8e44ad;--purple3:#9b59b6;--amber:#d35400;--amber2:#e67e22;--amber3:#f39c12;--crystal:#00d4ff;--crystal2:#7ee8fa;--border:rgba(201,168,76,0.2);--border2:rgba(201,168,76,0.4);--text:#e8dcc0;--text2:#9a8a6a;--text3:#6a5a4a;--glow-gold:0 0 20px rgba(201,168,76,0.4),0 0 40px rgba(201,168,76,0.15);--glow-red:0 0 20px rgba(192,57,43,0.5);--glow-crystal:0 0 15px rgba(0,212,255,0.5);}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',Georgia,serif;font-size:15px;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(201,168,76,0.05) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 20% 80%,rgba(139,26,26,0.07) 0%,transparent 50%),radial-gradient(ellipse 40% 60% at 80% 60%,rgba(74,26,122,0.05) 0%,transparent 50%),repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(201,168,76,0.007) 80px,rgba(201,168,76,0.007) 81px);pointer-events:none;z-index:0;}
+.container{max-width:1200px;margin:0 auto;padding:0 16px 60px;position:relative;z-index:1;}
+h1,h2,h3,.cinzel{font-family:'Cinzel',serif;}
+.decorative{font-family:'Cinzel Decorative',serif;}
+
+/* HEADER */
+.site-header{text-align:center;padding:28px 16px 20px;position:relative;}
+.site-header .sub{font-size:11px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;opacity:.8;}
+.site-header h1{font-family:'Cinzel Decorative',serif;font-size:clamp(20px,5vw,38px);color:var(--gold3);text-shadow:0 0 40px rgba(201,168,76,0.6);line-height:1.15;margin-bottom:6px;}
+.site-header .tagline{font-style:italic;font-size:15px;color:var(--text2);margin-bottom:18px;}
+.orn-line{display:flex;align-items:center;gap:10px;margin:6px 0;}
+.orn-line::before,.orn-line::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.25;}
+
+/* HERO STATUS */
+.hero-status{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;background:linear-gradient(135deg,rgba(15,14,26,.97),rgba(24,22,39,.97));border:1px solid var(--border2);border-radius:8px;padding:14px 18px;margin-bottom:8px;box-shadow:var(--glow-gold),inset 0 1px 0 rgba(201,168,76,.08);}
+.hero-status::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);}
+
+/* AVATAR */
+.avatar-wrap{position:relative;width:86px;height:86px;flex-shrink:0;}
+.avatar-img{width:86px;height:86px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:var(--bg3);display:block;box-shadow:var(--glow-gold);}
+.avatar-placeholder{width:86px;height:86px;border-radius:50%;border:2px dashed var(--border2);background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.avatar-placeholder:hover{border-color:var(--gold);background:var(--bg4);}
+.avatar-placeholder .av-icon{font-size:24px;margin-bottom:2px;}
+.avatar-placeholder .av-txt{font-size:9px;color:var(--text3);font-family:'Cinzel',serif;letter-spacing:.05em;text-align:center;}
+.avatar-edit-btn{position:absolute;bottom:2px;right:2px;width:22px;height:22px;border-radius:50%;background:var(--bg2);border:1px solid var(--gold);cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.avatar-edit-btn:hover{background:var(--gold);color:var(--bg);}
+
+.hero-bars{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.hbl{display:flex;justify-content:space-between;font-size:11px;font-family:'Cinzel',serif;letter-spacing:.06em;margin-bottom:3px;}
+.bw{height:12px;background:rgba(0,0,0,.5);border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.05);}
+.bf{height:100%;border-radius:5px;transition:width .6s ease;}
+.bf::after{content:'';position:absolute;top:0;left:0;right:0;height:45%;background:rgba(255,255,255,.1);border-radius:5px;}
+.bf{position:relative;}
+.bar-xp{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.bar-hp{background:linear-gradient(90deg,var(--red2),var(--red3));}
+.bar-gold-b{background:linear-gradient(90deg,var(--amber),var(--amber2));}
+.bar-crystal{background:linear-gradient(90deg,#0099bb,var(--crystal));}
+
+.hero-right{display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
+.currency-box{display:flex;align-items:center;gap:6px;background:rgba(201,168,76,.07);border:1px solid var(--border);border-radius:18px;padding:5px 12px;}
+.currency-box .cb-icon{font-size:16px;}
+.currency-box .cb-val{font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--gold3);}
+.currency-box .cb-lbl{font-size:9px;color:var(--text2);font-family:'Cinzel',serif;letter-spacing:.1em;}
+.crystal-box{background:rgba(0,212,255,.07);border-color:rgba(0,212,255,.3);}
+.crystal-box .cb-val{color:var(--crystal2);}
+.spill{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text2);background:var(--bg3);border:1px solid var(--border);border-radius:18px;padding:3px 9px;}
+.spill strong{color:var(--gold2);font-family:'Cinzel',serif;font-size:11px;}
+
+/* BOSS MINI */
+.boss-mini{background:linear-gradient(135deg,rgba(50,0,0,.4),rgba(15,14,26,.95));border:1px solid rgba(192,57,43,.35);border-radius:8px;padding:12px 16px;margin-bottom:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.boss-mini-info{flex:1;min-width:160px;}
+.bmn{font-family:'Cinzel',serif;font-size:11px;color:var(--red3);display:flex;justify-content:space-between;margin-bottom:4px;}
+.bhw{height:10px;background:rgba(0,0,0,.5);border-radius:5px;overflow:hidden;border:1px solid rgba(192,57,43,.3);}
+.bhf{height:100%;background:linear-gradient(90deg,#8b1a1a,#c0392b,#e74c3c);transition:width .5s;}
+
+/* TABS */
+.tabs-wrap{position:sticky;top:0;z-index:100;background:rgba(7,6,13,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 16px;margin:0 -16px 20px;}
+.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:13px 14px;cursor:pointer;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--text3);border-bottom:2px solid transparent;transition:all .25s;white-space:nowrap;text-transform:uppercase;user-select:none;}
+.tab:hover{color:var(--gold2);}
+.tab.active{color:var(--gold2);border-bottom-color:var(--gold);text-shadow:0 0 10px rgba(201,168,76,.4);}
+.panel{display:none;animation:fadeIn .3s ease;}
+.panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:linear-gradient(135deg,rgba(15,14,26,.97),rgba(24,22,39,.97));border:1px solid var(--border);border-radius:8px;padding:16px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.25),transparent);}
+.ct{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.mb12{margin-bottom:12px;}
+.mb16{margin-bottom:16px;}
+.mb20{margin-bottom:20px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:14px 0;}
+.flex{display:flex;}.fr{flex-direction:row;}.gap8{gap:8px;}.gap12{gap:12px;}.wrap{flex-wrap:wrap;}.jsb{justify-content:space-between;}.aic{align-items:center;}
+
+/* BUTTONS */
+.btn{padding:8px 18px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;border:1px solid var(--gold);background:rgba(201,168,76,.06);color:var(--gold2);border-radius:5px;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.btn:hover{box-shadow:var(--glow-gold);}
+.btn:active{transform:scale(.97);}
+.btn-sm{padding:5px 12px;font-size:9px;}
+.btn-red{border-color:var(--red2);color:var(--red3);background:rgba(192,57,43,.06);}
+.btn-red:hover{box-shadow:var(--glow-red);}
+.btn-crystal{border-color:var(--crystal);color:var(--crystal2);background:rgba(0,212,255,.06);}
+.btn-crystal:hover{box-shadow:var(--glow-crystal);}
+
+/* HABIT ITEMS */
+.habit-item{display:flex;align-items:center;gap:10px;padding:10px 13px;background:rgba(7,6,13,.6);border:1px solid rgba(255,255,255,.05);border-radius:6px;margin-bottom:7px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.habit-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;background:transparent;transition:background .2s;}
+.habit-item:hover{border-color:var(--border);}
+.habit-item.done{border-color:rgba(39,174,96,.3);background:rgba(39,174,96,.05);}
+.habit-item.done::before{background:var(--green2);}
+.bad-h{border-color:rgba(139,26,26,.3);}
+.bad-h::before{background:var(--red2)!important;}
+.bad-h.punished{background:rgba(139,26,26,.15);border-color:rgba(192,57,43,.5);}
+.hchk{width:22px;height:22px;border:2px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s;flex-shrink:0;background:rgba(0,0,0,.3);}
+.habit-item.done .hchk{background:var(--green2);border-color:var(--green2);}
+.bad-h .hchk{border-color:var(--red2);}
+.bad-h.punished .hchk{background:var(--red2);border-color:var(--red2);}
+.hi{flex:1;}.hn{font-size:14px;color:var(--text);}.hm{font-size:11px;color:var(--text3);margin-top:1px;}
+.habit-item.done .hn{color:var(--text2);text-decoration:line-through;}
+.hr2{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.hxp{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);}
+.hgold{font-family:'Cinzel',serif;font-size:11px;color:var(--amber2);}
+.hpen{font-family:'Cinzel',serif;font-size:11px;color:var(--red3);}
+
+/* BOSS ARENA */
+.boss-arena{position:relative;background:linear-gradient(180deg,rgba(50,0,0,.4) 0%,rgba(7,6,13,.9) 100%);border:2px solid rgba(192,57,43,.4);border-radius:10px;padding:22px;overflow:hidden;margin-bottom:12px;}
+.boss-arena::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(192,57,43,.14) 0%,transparent 60%);pointer-events:none;}
+.boss-name-big{font-family:'Cinzel Decorative',serif;font-size:clamp(15px,4vw,22px);color:var(--red3);text-shadow:0 0 20px rgba(192,57,43,.6);text-align:center;margin-bottom:3px;}
+.boss-title{text-align:center;font-style:italic;font-size:13px;color:var(--text2);margin-bottom:14px;}
+.boss-sprite{font-size:clamp(56px,11vw,90px);text-align:center;display:block;margin:0 auto 14px;filter:drop-shadow(0 0 18px rgba(192,57,43,.5));animation:bossPulse 3s ease-in-out infinite;}
+@keyframes bossPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04);filter:drop-shadow(0 0 28px rgba(192,57,43,.75));}}
+.bhp-label{display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:11px;color:var(--red3);margin-bottom:4px;}
+.bhp-wrap{height:18px;background:rgba(0,0,0,.6);border-radius:9px;overflow:hidden;border:1px solid rgba(192,57,43,.4);margin-bottom:10px;}
+.bhp-fill{height:100%;background:linear-gradient(90deg,#8b1a1a,#c0392b,#e74c3c);border-radius:8px;transition:width .5s ease;}
+.boss-log{background:rgba(0,0,0,.5);border:1px solid rgba(192,57,43,.2);border-radius:6px;padding:9px 11px;height:100px;overflow-y:auto;font-size:12px;color:var(--text2);line-height:1.8;font-style:italic;}
+.blog-dmg{color:var(--gold2);}.blog-boss{color:var(--red3);}.blog-win{color:var(--gold3);font-family:'Cinzel',serif;font-style:normal;}.blog-lose{color:var(--red3);}
+
+/* EQUIPMENT SLOTS */
+.equip-panel{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;}
+.equip-col{display:flex;flex-direction:column;gap:8px;}
+.equip-slot{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:6px;padding:8px 10px;cursor:pointer;transition:all .2s;min-height:52px;}
+.equip-slot:hover{border-color:var(--border2);}
+.equip-slot.equipped{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.05);}
+.equip-slot.slot-legendary{border-color:rgba(192,57,43,.5);background:rgba(192,57,43,.05);}
+.slot-icon{width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.slot-info{flex:1;min-width:0;}
+.slot-name{font-family:'Cinzel',serif;font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;}
+.slot-item-name{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.slot-stats{font-size:10px;color:var(--text3);margin-top:1px;}
+.equip-avatar-center{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.char-portrait{width:110px;height:140px;border:2px solid var(--gold);border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:var(--glow-gold);overflow:hidden;position:relative;}
+.char-portrait img{width:100%;height:100%;object-fit:cover;}
+.equip-power{text-align:center;}
+.ep-label{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:.1em;margin-bottom:2px;}
+.ep-val{font-family:'Cinzel Decorative',serif;font-size:22px;color:var(--gold3);}
+.ep-sub{font-size:10px;color:var(--text2);}
+
+/* RARITY COLORS */
+.r-common{color:var(--green3);}.r-uncommon{color:var(--blue3);}.r-rare{color:var(--purple3);}.r-epic{color:var(--gold2);}.r-legendary{color:var(--red3);}
+.rb-common{background:rgba(39,174,96,.12);border:1px solid rgba(39,174,96,.3);}
+.rb-uncommon{background:rgba(41,128,185,.12);border:1px solid rgba(41,128,185,.3);}
+.rb-rare{background:rgba(142,68,173,.12);border:1px solid rgba(142,68,173,.3);}
+.rb-epic{background:rgba(201,168,76,.12);border:1px solid var(--border);}
+.rb-legendary{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.3);}
+
+/* SMITHY / SHOP */
+.smithy-item{background:rgba(7,6,13,.8);border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;transition:all .25s;}
+.smithy-item:hover{transform:translateY(-3px);box-shadow:var(--glow-gold);}
+.smithy-item .si-emoji{font-size:34px;margin-bottom:7px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));}
+.smithy-item .si-name{font-family:'Cinzel',serif;font-size:12px;color:var(--text);margin-bottom:3px;}
+.smithy-item .si-type{font-size:10px;color:var(--text3);margin-bottom:6px;font-style:italic;}
+.smithy-item .si-stats{font-size:11px;color:var(--text2);margin-bottom:8px;line-height:1.6;}
+.smithy-item .si-price{display:flex;align-items:center;gap:5px;font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--crystal2);background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.25);border-radius:18px;padding:3px 12px;margin-bottom:8px;}
+.si-rarity-badge{position:absolute;top:7px;right:7px;font-size:9px;font-family:'Cinzel',serif;letter-spacing:.08em;padding:2px 7px;border-radius:14px;}
+.smithy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;}
+.smithy-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.sf-btn{padding:4px 13px;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:18px;cursor:pointer;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;transition:all .2s;}
+.sf-btn.active,.sf-btn:hover{border-color:var(--crystal);color:var(--crystal2);background:rgba(0,212,255,.07);}
+
+/* SHOP (gold shop) */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px;}
+.shop-item{background:rgba(7,6,13,.8);border:1px solid var(--border);border-radius:8px;padding:13px 11px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.shop-item:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--glow-gold);}
+.shop-item.cant-afford{opacity:.35;cursor:not-allowed;}
+.shop-item.cant-afford:hover{transform:none;box-shadow:none;}
+.si2-emoji{font-size:32px;margin-bottom:6px;}
+.si2-name{font-family:'Cinzel',serif;font-size:11px;color:var(--text);margin-bottom:3px;}
+.si2-desc{font-size:11px;color:var(--text2);margin-bottom:8px;line-height:1.4;font-style:italic;}
+.si2-price{display:flex;align-items:center;gap:4px;font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--gold2);background:rgba(201,168,76,.07);border:1px solid var(--border);border-radius:18px;padding:3px 11px;}
+
+/* QUESTS */
+.quest-card{background:rgba(7,6,13,.8);border:1px solid var(--border);border-radius:7px;padding:13px 15px;margin-bottom:9px;position:relative;overflow:hidden;}
+.quest-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;}
+.quest-epic::before{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+.quest-rare::before{background:var(--purple3);}
+.quest-common::before{background:var(--green2);}
+.qt{font-family:'Cinzel',serif;font-size:13px;color:var(--text);margin-bottom:3px;}
+.qd{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:7px;font-style:italic;}
+.qf{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;}
+.qrarity{font-size:10px;letter-spacing:.1em;font-family:'Cinzel',serif;}
+.qrew{display:flex;gap:7px;align-items:center;}
+.qxp{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);}
+.qgold{font-family:'Cinzel',serif;font-size:12px;color:var(--amber2);}
+.qcrystal{font-family:'Cinzel',serif;font-size:12px;color:var(--crystal2);}
+
+/* ATTRS */
+.attr-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.aicon{width:24px;text-align:center;font-size:14px;}
+.aname{font-family:'Cinzel',serif;font-size:10px;color:var(--text2);width:72px;flex-shrink:0;}
+.abw{flex:1;background:rgba(0,0,0,.5);border-radius:3px;height:7px;overflow:hidden;border:1px solid rgba(255,255,255,.04);}
+.ab{height:100%;border-radius:2px;transition:width .5s;}
+.aval{font-family:'Cinzel',serif;font-size:12px;color:var(--gold2);width:28px;text-align:right;}
+.astrk{font-size:10px;color:var(--amber2);width:42px;text-align:right;}
+
+/* PROGRESS BARS */
+.bch-row{display:flex;align-items:center;gap:7px;margin-bottom:7px;}
+.bch-lbl{font-size:11px;color:var(--text2);width:88px;flex-shrink:0;text-align:right;}
+.bch-bar{flex:1;height:15px;background:rgba(0,0,0,.4);border-radius:3px;overflow:hidden;}
+.bch-fill{height:100%;border-radius:3px;transition:width .8s;}
+.bch-val{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);width:34px;}
+
+/* ACH */
+.ach-item{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.ach-item:last-child{border-bottom:none;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:26px;max-width:420px;width:90%;position:relative;box-shadow:var(--glow-gold);transform:scale(.9);transition:transform .25s;}
+.modal-overlay.show .modal{transform:scale(1);}
+.modal-title{font-family:'Cinzel Decorative',serif;font-size:17px;color:var(--gold3);margin-bottom:9px;}
+.modal-body{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px;}
+.modal-close{position:absolute;top:11px;right:13px;background:none;border:none;color:var(--text3);cursor:pointer;font-size:17px;}
+
+/* NOTIF */
+.notif{position:fixed;top:18px;right:18px;background:var(--bg2);border-radius:8px;padding:13px 16px;z-index:1000;transform:translateX(120%);transition:transform .35s cubic-bezier(.175,.885,.32,1.275);max-width:290px;box-shadow:0 8px 32px rgba(0,0,0,.6);}
+.notif.show{transform:translateX(0);}
+.notif-gold{border:1px solid var(--gold);box-shadow:var(--glow-gold),0 8px 32px rgba(0,0,0,.6);}
+.notif-red{border:1px solid var(--red2);box-shadow:var(--glow-red),0 8px 32px rgba(0,0,0,.6);}
+.notif-crystal{border:1px solid var(--crystal);box-shadow:var(--glow-crystal),0 8px 32px rgba(0,0,0,.6);}
+.ni{font-size:20px;margin-bottom:3px;}
+.nt{font-family:'Cinzel',serif;font-size:12px;color:var(--gold3);margin-bottom:2px;}
+.nb{font-size:12px;color:var(--text2);line-height:1.4;}
+
+/* PENALTY FLASH */
+.penalty-flash{position:fixed;inset:0;background:rgba(139,26,26,.3);z-index:999;pointer-events:none;animation:pfl .5s ease-out;}
+@keyframes pfl{0%{opacity:1}100%{opacity:0}}
+
+/* INPUTS */
+input[type="number"],input[type="text"],select,textarea{background:rgba(0,0,0,.4);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:5px;font-family:'Crimson Pro',serif;font-size:14px;width:100%;outline:none;transition:border-color .2s;}
+input:focus,select:focus{border-color:var(--gold);}
+label{font-size:11px;color:var(--text2);display:block;margin-bottom:3px;font-family:'Cinzel',serif;letter-spacing:.05em;}
+input[type="file"]{display:none;}
+
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr;}.hero-status{grid-template-columns:auto 1fr;}.hero-right{display:none;}.equip-panel{grid-template-columns:1fr;}.equip-avatar-center{order:-1;}.shop-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}}
+</style>
+</head>
+<body>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end" id="modal-footer"></div>
+  </div>
+</div>
+
+<div class="notif notif-gold" id="notif">
+  <div class="ni" id="notif-icon">⚡</div>
+  <div class="nt" id="notif-title"></div>
+  <div class="nb" id="notif-text"></div>
+</div>
+
+<input type="file" id="avatar-input" accept="image/*" onchange="handleAvatarUpload(event)">
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="site-header">
+  <div class="sub">✦ Crônicas do Herói ✦</div>
+  <h1>Cássio, o Guerreiro Visionário</h1>
+  <div class="tagline">"A disciplina é a armadura mais resistente que qualquer ferreiro poderia forjar."</div>
+  <div class="orn-line"><span style="color:var(--gold);opacity:.5">✦ ❖ ✦</span></div>
+</div>
+
+<!-- HERO STATUS -->
+<div class="hero-status mb16">
+  <div class="avatar-wrap" id="avatar-wrap">
+    <div class="avatar-placeholder" id="avatar-placeholder" onclick="document.getElementById('avatar-input').click()">
+      <div class="av-icon">⚔️</div>
+      <div class="av-txt">Clique para<br>adicionar foto</div>
+    </div>
+    <img id="avatar-img" class="avatar-img" style="display:none" src="" alt="Avatar">
+    <button class="avatar-edit-btn" id="avatar-edit-btn" style="display:none" onclick="document.getElementById('avatar-input').click()" title="Trocar foto">✏️</button>
+  </div>
+  <div class="hero-bars">
+    <div>
+      <div class="hbl"><span style="color:var(--red3)">❤ VIDA</span><span id="hs-hp">100/100</span></div>
+      <div class="bw"><div class="bf bar-hp" id="hs-hp-bar" style="width:100%"></div></div>
+    </div>
+    <div>
+      <div class="hbl"><span style="color:var(--gold)">⚡ XP</span><span id="hs-xp">0/100</span></div>
+      <div class="bw"><div class="bf bar-xp" id="hs-xp-bar" style="width:0%"></div></div>
+    </div>
+    <div>
+      <div class="hbl"><span style="color:var(--amber2)">🪙 GOLD</span><span id="hs-gold-lbl">0</span></div>
+      <div class="bw"><div class="bf bar-gold-b" id="hs-gold-bar" style="width:5%"></div></div>
+    </div>
+    <div>
+      <div class="hbl"><span style="color:var(--crystal)">💎 CRISTAIS</span><span id="hs-crystal-lbl">0</span></div>
+      <div class="bw"><div class="bf bar-crystal" id="hs-crystal-bar" style="width:5%"></div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="currency-box">
+      <span class="cb-icon">🪙</span>
+      <div><div class="cb-val" id="hs-gold-big">0</div><div class="cb-lbl">OURO</div></div>
+    </div>
+    <div class="currency-box crystal-box">
+      <span class="cb-icon">💎</span>
+      <div><div class="cb-val" id="hs-crystal-big">0</div><div class="cb-lbl">CRISTAIS</div></div>
+    </div>
+    <div class="spill">🔥 Streak <strong id="hs-streak">0</strong>d</div>
+    <div class="spill">Nível <strong id="hs-level">1</strong></div>
+    <div class="spill">⚔ Poder <strong id="hs-power">0</strong>%</div>
+  </div>
+</div>
+
+<!-- BOSS MINI BAR -->
+<div class="boss-mini mb16">
+  <div style="font-size:26px" id="bm-emoji">🐉</div>
+  <div class="boss-mini-info">
+    <div class="bmn"><span id="bm-name">Boss Semanal</span><span id="bm-hp-lbl">—</span></div>
+    <div class="bhw"><div class="bhf" id="bm-fill" style="width:100%"></div></div>
+  </div>
+  <button class="btn btn-sm btn-red" onclick="switchTab('boss')">⚔ Boss</button>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-panel="dashboard">🏰 Painel</div>
+    <div class="tab" data-panel="character">🧙 Personagem</div>
+    <div class="tab" data-panel="habits">⚔️ Missões</div>
+    <div class="tab" data-panel="dark">💀 Vícios</div>
+    <div class="tab" data-panel="boss">🐉 Boss</div>
+    <div class="tab" data-panel="smithy">🔨 Ferreiro</div>
+    <div class="tab" data-panel="shop">🏪 Loja</div>
+    <div class="tab" data-panel="quests">🗺️ Quests</div>
+    <div class="tab" data-panel="attributes">📊 Atributos</div>
+    <div class="tab" data-panel="progress">📈 Progresso</div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: DASHBOARD -->
+<!-- =========================================================== -->
+<div class="panel active" id="panel-dashboard">
+  <div class="g2 mb16">
+    <div class="card">
+      <div class="ct">⚔ Status do Guerreiro</div>
+      <div style="font-family:'Cinzel Decorative',serif;font-size:15px;color:var(--gold3);margin-bottom:4px" id="d-title">Novato Determinado</div>
+      <div style="font-size:13px;color:var(--text2);font-style:italic;margin-bottom:10px" id="d-desc">Toda jornada épica começa com um único passo.</div>
+      <div class="divider"></div>
+      <div class="flex fr wrap gap8">
+        <div class="spill">⚡ <strong id="d-total-xp">0</strong> XP</div>
+        <div class="spill">🪙 <strong id="d-gold">0</strong></div>
+        <div class="spill">💎 <strong id="d-crystals">0</strong></div>
+        <div class="spill">🐉 <strong id="d-kills">0</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">🔥 Streak & Poder</div>
+      <div style="font-family:'Cinzel Decorative',serif;font-size:34px;color:var(--amber2);text-align:center;margin-bottom:2px" id="d-streak">0</div>
+      <div style="text-align:center;font-size:12px;color:var(--text2);margin-bottom:8px">dias consecutivos</div>
+      <div class="divider"></div>
+      <div style="font-size:12px;color:var(--text2)">Mult: <strong style="color:var(--gold2)" id="d-mult">×1.0</strong> · Poder equip: <strong style="color:var(--gold2)" id="d-power">+0%</strong></div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">Dano no Boss = ATK base + bônus de equipamentos</div>
+    </div>
+  </div>
+  <div class="card mb16">
+    <div class="ct">📜 Missões de Hoje</div>
+    <div id="d-preview"></div>
+    <div style="margin-top:9px"><button class="btn btn-sm" onclick="switchTab('habits')">Ver todas →</button></div>
+  </div>
+  <div class="g3">
+    <div class="card"><div class="ct">💪 Top Atributo</div><div id="d-top-attr" style="font-family:'Cinzel',serif;font-size:16px;color:var(--gold2)">—</div><div id="d-top-val" style="font-size:11px;color:var(--text2)"></div></div>
+    <div class="card" style="border-color:rgba(192,57,43,.3)"><div class="ct" style="color:var(--red3)">🐉 Boss Semanal</div><div id="d-boss-status" style="font-size:13px;color:var(--text2);font-style:italic">Carregando...</div></div>
+    <div class="card" style="border-color:rgba(0,212,255,.2)"><div class="ct" style="color:var(--crystal)">💎 Cristais</div><div style="font-family:'Cinzel Decorative',serif;font-size:28px;color:var(--crystal2)" id="d-crystal-big">0</div><div style="font-size:11px;color:var(--text2)">Use no Ferreiro</div></div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: CHARACTER -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-character">
+  <div class="card mb16">
+    <div class="ct">🧙 Personagem & Equipamentos</div>
+    <div class="equip-panel" id="equip-panel">
+      <!-- col esquerda -->
+      <div class="equip-col" id="equip-left"></div>
+      <!-- centro: avatar + poder -->
+      <div class="equip-avatar-center">
+        <div class="char-portrait" id="char-portrait">
+          <span id="char-portrait-emoji">🧙</span>
+          <img id="char-portrait-img" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" src="" alt="">
+        </div>
+        <div class="equip-power">
+          <div class="ep-label">PODER TOTAL</div>
+          <div class="ep-val" id="ep-power">+0%</div>
+          <div class="ep-sub">bônus de dano ao Boss</div>
+        </div>
+        <button class="btn btn-sm" onclick="document.getElementById('avatar-input').click()">📷 Trocar Foto</button>
+      </div>
+      <!-- col direita -->
+      <div class="equip-col" id="equip-right"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">📊 Stats de Combate</div>
+    <div class="g3" style="gap:10px">
+      <div style="background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center">
+        <div style="font-size:20px;margin-bottom:4px">⚔</div>
+        <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--red3);margin-bottom:3px">ATAQUE</div>
+        <div style="font-family:'Cinzel Decorative',serif;font-size:22px;color:var(--gold3)" id="cs-atk">—</div>
+      </div>
+      <div style="background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center">
+        <div style="font-size:20px;margin-bottom:4px">🛡</div>
+        <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--blue3);margin-bottom:3px">DEFESA</div>
+        <div style="font-family:'Cinzel Decorative',serif;font-size:22px;color:var(--gold3)" id="cs-def">—</div>
+      </div>
+      <div style="background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center">
+        <div style="font-size:20px;margin-bottom:4px">💥</div>
+        <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);margin-bottom:3px">PODER EQUIP</div>
+        <div style="font-family:'Cinzel Decorative',serif;font-size:22px;color:var(--gold3)" id="cs-pow">+0%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: HABITS -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-habits">
+  <div class="card mb16">
+    <div class="ct">📅 Missões Diárias — <span id="habits-date" style="color:var(--text2);font-size:9px"></span></div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:11px;font-style:italic">Cada missão concluída ataca o Boss e enche os cofres. Streaks multiplicam tudo!</div>
+    <div id="habits-list"></div>
+    <div class="divider"></div>
+    <div class="flex fr jsb wrap gap8">
+      <div>
+        <span class="spill">⚡ <strong id="xp-today">0</strong> XP</span>
+        <span class="spill">🪙 <strong id="gold-today">0</strong></span>
+        <span class="spill">✅ <strong id="done-ct">0</strong>/<strong id="total-ct">0</strong></span>
+      </div>
+      <button class="btn btn-red btn-sm" onclick="confirmNewDay()">🌅 Novo Dia</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">➕ Adicionar Missão</div>
+    <div class="g2" style="gap:10px;margin-bottom:10px">
+      <div><label>Nome</label><input type="text" id="nh-name" placeholder="Ex: Estudar inglês"></div>
+      <div><label>XP Base</label><input type="number" id="nh-xp" value="20" min="5" max="150"></div>
+      <div><label>Gold Base</label><input type="number" id="nh-gold" value="10" min="1" max="100"></div>
+      <div><label>Atributo</label>
+        <select id="nh-attr">
+          <option value="vit">💪 Vitalidade</option><option value="men">🧠 Mente</option>
+          <option value="dis">🔱 Disciplina</option><option value="ene">⚡ Energia</option>
+          <option value="sab">📖 Sabedoria</option><option value="car">🌟 Carisma</option>
+        </select>
+      </div>
+      <div><label>Ícone</label><input type="text" id="nh-icon" value="⚡" maxlength="2"></div>
+    </div>
+    <button class="btn btn-sm" onclick="addCustomHabit()">✦ Adicionar</button>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: DARK -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-dark">
+  <div class="card mb16" style="border-color:rgba(192,57,43,.4);background:linear-gradient(135deg,rgba(50,0,0,.3),rgba(15,14,26,.97))">
+    <div class="ct" style="color:var(--red3)">💀 Grimório das Sombras</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:13px;font-style:italic;line-height:1.6">⚠️ Cada vício marcado drena seu ouro, reduz sua vida e dá poder ao Boss. Seja honesto.</div>
+    <div id="bad-habits-list"></div>
+    <div class="divider"></div>
+    <div id="dark-stats" style="font-size:12px;color:var(--text2)"></div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: BOSS -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-boss">
+  <div class="boss-arena mb16">
+    <div class="boss-name-big" id="boss-name">Dragão da Procrastinação</div>
+    <div class="boss-title" id="boss-title-txt">O Devorador de Sonhos</div>
+    <span class="boss-sprite" id="boss-sprite">🐉</span>
+    <div class="bhp-label"><span>HP DO BOSS</span><span id="boss-hp-lbl">—</span></div>
+    <div class="bhp-wrap"><div class="bhp-fill" id="boss-hp-fill" style="width:100%"></div></div>
+    <div class="boss-log" id="boss-log">O Boss aguarda... Complete missões para atacá-lo!</div>
+    <div style="text-align:center;font-family:'Cinzel',serif;font-size:11px;color:var(--text2);margin-top:9px" id="boss-timer"></div>
+  </div>
+  <div class="g2 mb16">
+    <div class="card">
+      <div class="ct">⚔ Mecânica</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.9">
+        🟢 <strong style="color:var(--text)">Missão</strong> = dano no Boss<br>
+        🔴 <strong style="color:var(--text)">Vício</strong> = Boss ataca você<br>
+        💎 <strong style="color:var(--text)">Vitória</strong> = XP + Gold + Cristais<br>
+        📅 Novo Boss toda <strong style="color:var(--gold2)">segunda</strong>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">🗡 Seus Stats</div>
+      <div style="font-size:13px;line-height:2;color:var(--text2)">
+        ATK: <strong id="b-atk" style="color:var(--red3)">—</strong><br>
+        DEF: <strong id="b-def" style="color:var(--blue3)">—</strong><br>
+        Poder Equip: <strong id="b-pow" style="color:var(--gold2)">+0%</strong><br>
+        Max HP: <strong id="b-maxhp" style="color:var(--red3)">—</strong>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">📜 Bosses Derrotados</div>
+    <div id="boss-history"><div style="font-size:13px;color:var(--text2);font-style:italic">Nenhum ainda. A glória aguarda!</div></div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: SMITHY -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-smithy">
+  <div class="card mb16" style="border-color:rgba(0,212,255,.25);background:linear-gradient(135deg,rgba(0,50,70,.2),rgba(15,14,26,.97))">
+    <div class="ct" style="color:var(--crystal)">🔨 Ferreiro de Mithril</div>
+    <div class="flex fr jsb aic wrap gap8 mb12">
+      <div style="font-size:13px;color:var(--text2);font-style:italic">Use cristais — obtidos em Quests e vitórias de Boss — para forjar equipamentos poderosos.</div>
+      <div class="currency-box crystal-box" style="padding:5px 12px">
+        <span class="cb-icon">💎</span>
+        <div><div class="cb-val" id="smithy-crystals">0</div><div class="cb-lbl">CRISTAIS</div></div>
+      </div>
+    </div>
+    <div class="smithy-filter" id="smithy-filter">
+      <button class="sf-btn active" data-scat="all">Todos</button>
+      <button class="sf-btn" data-scat="weapon">⚔ Armas</button>
+      <button class="sf-btn" data-scat="armor">🛡 Armaduras</button>
+      <button class="sf-btn" data-scat="head">🪖 Cabeça</button>
+      <button class="sf-btn" data-scat="feet">👢 Pés</button>
+      <button class="sf-btn" data-scat="hands">🧤 Mãos</button>
+      <button class="sf-btn" data-scat="legs">🩲 Pernas</button>
+    </div>
+    <div class="smithy-grid" id="smithy-grid"></div>
+  </div>
+  <div class="card">
+    <div class="ct">📦 Equipamentos Adquiridos</div>
+    <div id="owned-equip-list"><div style="font-size:13px;color:var(--text2);font-style:italic">Nenhum item forjado ainda.</div></div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: SHOP -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-shop">
+  <div style="display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(24,22,39,.9));border:1px solid var(--border2);border-radius:8px;padding:14px 18px;margin-bottom:14px;">
+    <div><div style="font-family:'Cinzel Decorative',serif;font-size:17px;color:var(--gold3)">🏪 Mercado do Herói</div><div style="font-size:12px;color:var(--text2);font-style:italic;margin-top:2px">Recompensas do mundo real com ouro</div></div>
+    <div style="font-family:'Cinzel Decorative',serif;font-size:20px;color:var(--gold2)">🪙 <span id="shop-gold">0</span></div>
+  </div>
+  <div class="flex fr wrap gap8 mb16" id="shop-filter">
+    <button class="sf-btn active" data-scat2="all">Todos</button>
+    <button class="sf-btn" data-scat2="consumable">🧪 Consumíveis</button>
+    <button class="sf-btn" data-scat2="food">🍕 Comida</button>
+    <button class="sf-btn" data-scat2="entertainment">🎮 Lazer</button>
+    <button class="sf-btn" data-scat2="gear">👟 Equipamento</button>
+    <button class="sf-btn" data-scat2="culture">📚 Cultura</button>
+  </div>
+  <div class="shop-grid" id="shop-grid"></div>
+  <div class="divider"></div>
+  <div class="card" style="margin-top:12px">
+    <div class="ct">📜 Histórico</div>
+    <div id="shop-history"><div style="font-size:13px;color:var(--text2);font-style:italic">Nenhuma compra ainda.</div></div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: QUESTS -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-quests">
+  <div class="card mb16">
+    <div class="ct">🗺 Taverna das Quests</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:11px;font-style:italic">Quests concedem XP, Gold e 💎 Cristais. Aceite e complete para riqueza e glória!</div>
+    <button class="btn btn-sm" onclick="generateQuests()" style="margin-bottom:13px">⚄ Novas Quests</button>
+    <div id="quests-list"></div>
+  </div>
+  <div class="card"><div class="ct">✅ Quests Ativas</div><div id="active-quests"></div></div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: ATTRIBUTES -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-attributes">
+  <div class="g2 mb16">
+    <div class="card">
+      <div class="ct">⚔ Atributos</div>
+      <div id="attr-list"></div>
+    </div>
+    <div class="card">
+      <div class="ct">🕸 Teia de Poder</div>
+      <div style="display:flex;justify-content:center"><svg id="radar-svg" viewBox="0 0 260 260" width="230" height="230"></svg></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">🔮 Bônus de Streak</div>
+    <div class="g3" style="gap:10px">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:11px;text-align:center"><div style="font-size:20px;margin-bottom:3px">🔥</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);margin-bottom:2px">3 dias</div><div style="font-size:11px;color:var(--text2)">XP×1.2 | Gold×1.2</div></div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:11px;text-align:center"><div style="font-size:20px;margin-bottom:3px">🔥🔥</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);margin-bottom:2px">7 dias</div><div style="font-size:11px;color:var(--text2)">×1.5 | +5 Atrib</div></div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:11px;text-align:center"><div style="font-size:20px;margin-bottom:3px">🔥🔥🔥</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);margin-bottom:2px">30 dias</div><div style="font-size:11px;color:var(--text2)">×2.0 | Título</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- PANEL: PROGRESS -->
+<!-- =========================================================== -->
+<div class="panel" id="panel-progress">
+  <div class="card mb16"><div class="ct">📈 XP por Dia</div><div id="xp-chart"></div></div>
+  <div class="g2 mb16">
+    <div class="card"><div class="ct">🏆 Conquistas</div><div id="achievements-list"></div></div>
+    <div class="card"><div class="ct">📊 Taxa por Missão</div><div id="completion-chart"></div></div>
+  </div>
+  <div class="card">
+    <div class="ct">💾 Backup</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:9px;font-style:italic">Exporte regularmente para não perder progresso.</div>
+    <div class="flex fr wrap gap8">
+      <button class="btn btn-sm" onclick="exportData()">📤 Exportar JSON</button>
+      <button class="btn btn-sm btn-red" onclick="confirmReset()">🗑 Resetar</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+<script>
+// ===================================================================
+// EQUIPMENT DATABASE
+// ===================================================================
+const EQUIPMENT_DB = [
+  // STARTER GEAR (free, given at start)
+  {id:'eq_iron_sword',name:'Espada de Ferro',slot:'weapon',emoji:'🗡️',rarity:'common',atk:8,def:0,power:3,price:0,desc:'A primeira lâmina do guerreiro.',starter:true},
+  {id:'eq_leather_armor',name:'Armadura de Couro',slot:'armor',emoji:'🥋',rarity:'common',atk:0,def:8,power:2,price:0,desc:'Proteção básica mas confiável.',starter:true},
+  {id:'eq_iron_shield',name:'Escudo de Ferro',slot:'offhand',emoji:'🛡️',rarity:'common',atk:0,def:10,power:2,price:0,desc:'Bloqueia golpes simples.',starter:true},
+  {id:'eq_leather_helm',name:'Elmo de Couro',slot:'head',emoji:'⛑️',rarity:'common',atk:0,def:5,power:1,price:0,desc:'Protege a cabeça do iniciante.',starter:true},
+  {id:'eq_boots_basic',name:'Botas de Caminhante',slot:'feet',emoji:'👞',rarity:'common',atk:0,def:3,power:1,price:0,desc:'Confortáveis para longas jornadas.',starter:true},
+  {id:'eq_pants_basic',name:'Calças de Combate',slot:'legs',emoji:'👖',rarity:'common',atk:2,def:4,power:1,price:0,desc:'Permitem mobilidade em batalha.',starter:true},
+  {id:'eq_gloves_basic',name:'Luvas de Couro',slot:'hands',emoji:'🧤',rarity:'common',atk:3,def:2,power:1,price:0,desc:'Melhoram o grip na espada.',starter:true},
+  // WEAPONS
+  {id:'eq_steel_sword',name:'Espada de Aço',slot:'weapon',emoji:'⚔️',rarity:'uncommon',atk:18,def:0,power:8,price:30,desc:'Forjada em aço temperado.'},
+  {id:'eq_battle_axe',name:'Machado de Batalha',slot:'weapon',emoji:'🪓',rarity:'uncommon',atk:22,def:0,power:10,price:40,desc:'Devastador em combate corpo a corpo.'},
+  {id:'eq_magic_staff',name:'Cajado Arcano',slot:'weapon',emoji:'🪄',rarity:'rare',atk:28,def:5,power:15,price:70,desc:'Canaliza energia mágica no ataque.'},
+  {id:'eq_excalibur',name:'Excalibur',slot:'weapon',emoji:'🗡️',rarity:'epic',atk:45,def:10,power:25,price:150,desc:'A lendária espada dos reis.'},
+  {id:'eq_dragonblade',name:'Lâmina do Dragão',slot:'weapon',emoji:'🔥',rarity:'legendary',atk:70,def:15,power:40,price:350,desc:'Forjada no fogo de um dragão ancião.'},
+  // ARMOR
+  {id:'eq_chain_armor',name:'Cota de Malha',slot:'armor',emoji:'⛓️',rarity:'uncommon',atk:0,def:18,power:7,price:35,desc:'Anéis de aço entrelaçados.'},
+  {id:'eq_plate_armor',name:'Armadura de Placas',slot:'armor',emoji:'🦺',rarity:'rare',atk:0,def:30,power:14,price:80,desc:'Proteção máxima para guerreiros.'},
+  {id:'eq_dragon_armor',name:'Armadura do Dragão',slot:'armor',emoji:'🐉',rarity:'legendary',atk:10,def:55,power:35,price:300,desc:'Escamas de dragão transmutadas em armadura.'},
+  // OFFHAND
+  {id:'eq_kite_shield',name:'Escudo Kite',slot:'offhand',emoji:'🛡️',rarity:'uncommon',atk:0,def:20,power:8,price:30,desc:'Grande cobertura de proteção.'},
+  {id:'eq_tower_shield',name:'Escudo Torre',slot:'offhand',emoji:'🏰',rarity:'rare',atk:0,def:35,power:16,price:75,desc:'Impassável como uma fortaleza.'},
+  // HEAD
+  {id:'eq_steel_helm',name:'Elmo de Aço',slot:'head',emoji:'⚔️',rarity:'uncommon',atk:0,def:12,power:5,price:25,desc:'Proteção craniana reforçada.'},
+  {id:'eq_magic_circlet',name:'Diadema Arcano',slot:'head',emoji:'👑',rarity:'rare',atk:8,def:10,power:12,price:65,desc:'Amplifica poderes mentais.'},
+  {id:'eq_dragon_helm',name:'Elmo do Dragão',slot:'head',emoji:'🐲',rarity:'legendary',atk:15,def:30,power:28,price:280,desc:'O rugido do dragão está nele.'},
+  // FEET
+  {id:'eq_iron_boots',name:'Botas de Ferro',slot:'feet',emoji:'👢',rarity:'uncommon',atk:0,def:10,power:4,price:20,desc:'Pesadas mas protetoras.'},
+  {id:'eq_swift_boots',name:'Botas da Velocidade',slot:'feet',emoji:'🏃',rarity:'rare',atk:5,def:8,power:10,price:60,desc:'Permitem ataques mais rápidos.'},
+  {id:'eq_dragon_boots',name:'Botas do Dragão',slot:'feet',emoji:'🔥',rarity:'legendary',atk:10,def:22,power:24,price:260,desc:'Fogo nos pés, terror no coração inimigo.'},
+  // LEGS
+  {id:'eq_chain_legs',name:'Perneiras de Malha',slot:'legs',emoji:'🩲',rarity:'uncommon',atk:2,def:12,power:5,price:22,desc:'Proteção nas pernas sem perder mobilidade.'},
+  {id:'eq_plate_legs',name:'Perneiras de Placas',slot:'legs',emoji:'🦵',rarity:'rare',atk:4,def:22,power:11,price:55,desc:'Blindagem completa nas pernas.'},
+  // HANDS
+  {id:'eq_gauntlets',name:'Manoplas de Aço',slot:'hands',emoji:'🥊',rarity:'uncommon',atk:8,def:5,power:6,price:28,desc:'Aumentam a força dos golpes.'},
+  {id:'eq_power_gauntlets',name:'Manoplas do Titã',slot:'hands',emoji:'💪',rarity:'epic',atk:20,def:12,power:22,price:130,desc:'A força de um titã em suas mãos.'},
+  {id:'eq_dragon_gauntlets',name:'Manoplas do Dragão',slot:'hands',emoji:'🔥',rarity:'legendary',atk:30,def:20,power:32,price:290,desc:'Forjadas com garras de dragão.'},
+];
+
+const SLOT_CONFIG = [
+  {slot:'weapon',label:'Arma',emoji:'⚔️',side:'left'},
+  {slot:'offhand',label:'Escudo',emoji:'🛡️',side:'left'},
+  {slot:'head',label:'Capacete',emoji:'⛑️',side:'left'},
+  {slot:'armor',label:'Armadura',emoji:'🦺',side:'right'},
+  {slot:'legs',label:'Calças',emoji:'👖',side:'right'},
+  {slot:'feet',label:'Botas',emoji:'👢',side:'right'},
+  {slot:'hands',label:'Luvas',emoji:'🧤',side:'right'},
+];
+
+const SHOP_ITEMS = [
+  {id:'s1',name:'Poção de Cura',emoji:'🧪',desc:'Restaura 30 HP.',price:50,cat:'consumable',rarity:'common',effect:'heal30'},
+  {id:'s2',name:'Poção Grande',emoji:'⚗️',desc:'Restaura HP completo.',price:150,cat:'consumable',rarity:'uncommon',effect:'healFull'},
+  {id:'s3',name:'Elixir de XP',emoji:'✨',desc:'Concede 100 XP.',price:200,cat:'consumable',rarity:'rare',effect:'xp100'},
+  {id:'s5',name:'Pizza Artesanal',emoji:'🍕',desc:'1 pizza completa.',price:80,cat:'food',rarity:'common',effect:null},
+  {id:'s6',name:'Hambúrguer Gourmet',emoji:'🍔',desc:'Um burger lendário!',price:60,cat:'food',rarity:'common',effect:null},
+  {id:'s7',name:'Sorvete/Açaí',emoji:'🍦',desc:'Doce recompensa.',price:30,cat:'food',rarity:'common',effect:null},
+  {id:'s8',name:'Rodízio de Pizza',emoji:'🍽️',desc:'O banquete do herói.',price:140,cat:'food',rarity:'uncommon',effect:null},
+  {id:'s9',name:'Sushi',emoji:'🍣',desc:'Refeição nobre.',price:120,cat:'food',rarity:'uncommon',effect:null},
+  {id:'s10',name:'Churrasco',emoji:'🥩',desc:'Banquete de campeão.',price:180,cat:'food',rarity:'rare',effect:null},
+  {id:'s11',name:'1h Videogame',emoji:'🎮',desc:'Uma hora sem culpa.',price:40,cat:'entertainment',rarity:'common',effect:null},
+  {id:'s12',name:'4h Videogame',emoji:'🕹️',desc:'Uma tarde épica.',price:120,cat:'entertainment',rarity:'uncommon',effect:null},
+  {id:'s13',name:'Cinema',emoji:'🎬',desc:'Sessão completa.',price:90,cat:'entertainment',rarity:'common',effect:null},
+  {id:'s14',name:'Netflix Binge',emoji:'📺',desc:'Série sem culpa.',price:60,cat:'entertainment',rarity:'common',effect:null},
+  {id:'s15',name:'Show ou Evento',emoji:'🎭',desc:'Evento cultural.',price:250,cat:'entertainment',rarity:'rare',effect:null},
+  {id:'s16',name:'Tênis Novo',emoji:'👟',desc:'Botas novas para batalhar.',price:600,cat:'gear',rarity:'epic',effect:null},
+  {id:'s17',name:'Roupa Nova',emoji:'👕',desc:'Uma peça à sua escolha.',price:350,cat:'gear',rarity:'rare',effect:null},
+  {id:'s18',name:'Acessório',emoji:'⌚',desc:'Óculos, pulseira...',price:400,cat:'gear',rarity:'rare',effect:null},
+  {id:'s19',name:'Equipamento Treino',emoji:'🏋️',desc:'Luvas, corda, halteres.',price:500,cat:'gear',rarity:'epic',effect:null},
+  {id:'s21',name:'Livro',emoji:'📚',desc:'Qualquer livro.',price:70,cat:'culture',rarity:'common',effect:null},
+  {id:'s22',name:'Cartas Pokémon',emoji:'🃏',desc:'Um pacote aleatório!',price:50,cat:'culture',rarity:'common',effect:null},
+  {id:'s23',name:'Curso Online',emoji:'🎓',desc:'+2 todos atributos.',price:300,cat:'culture',rarity:'rare',effect:'attrBoost'},
+  {id:'s24',name:'Jogo Novo',emoji:'🎯',desc:'Digital ou físico.',price:280,cat:'culture',rarity:'rare',effect:null},
+  {id:'s25',name:'Viagem FDS',emoji:'✈️',desc:'Aventura fora do mapa!',price:2000,cat:'culture',rarity:'legendary',effect:null},
+];
+
+const BOSSES=[
+  {name:'Dragão da Procrastinação',title:'O Devorador de Sonhos',emoji:'🐉',maxHp:500,xpR:300,goldR:200,crystalR:25,atk:25},
+  {name:'Demônio da Preguiça',title:'O Senhor do Ócio Eterno',emoji:'😈',maxHp:400,xpR:250,goldR:160,crystalR:20,atk:20},
+  {name:'Sombra da Ansiedade',title:'A Rainha do Caos Mental',emoji:'👁️',maxHp:600,xpR:380,goldR:250,crystalR:35,atk:35},
+  {name:'Golem do Mau Hábito',title:'O Construtor de Correntes',emoji:'🗿',maxHp:700,xpR:450,goldR:320,crystalR:45,atk:40},
+  {name:'Lich do Passado',title:'O Guardião de Traumas',emoji:'💀',maxHp:800,xpR:500,goldR:400,crystalR:55,atk:45},
+  {name:'Hidra da Distração',title:'O Ser de Mil Desvios',emoji:'🐍',maxHp:650,xpR:420,goldR:280,crystalR:40,atk:30},
+];
+
+const BAD_HABITS=[
+  {id:'b1',name:'Dormir menos de 7h',icon:'😴',goldP:.08,hpP:15},
+  {id:'b2',name:'Tomar álcool',icon:'🍺',goldP:.12,hpP:20},
+  {id:'b3',name:'Instagram +1h',icon:'📱',goldP:.06,hpP:10},
+  {id:'b4',name:'Reclamar',icon:'😤',goldP:.05,hpP:8},
+  {id:'b5',name:'Fofocar',icon:'🗣️',goldP:.05,hpP:8},
+  {id:'b6',name:'Ver pornografia',icon:'🔞',goldP:.15,hpP:25},
+  {id:'b7',name:'Comer junk/doce',icon:'🍬',goldP:.07,hpP:12},
+  {id:'b8',name:'Fumar',icon:'🚬',goldP:.10,hpP:20},
+  {id:'b9',name:'Pular treino',icon:'🏋️',goldP:.10,hpP:15},
+  {id:'b10',name:'Celular antes de dormir',icon:'🌙',goldP:.06,hpP:10},
+  {id:'b11',name:'Gasto impulsivo',icon:'💸',goldP:.20,hpP:5},
+  {id:'b12',name:'Comparação negativa',icon:'🪞',goldP:.08,hpP:12},
+];
+
+const QUEST_POOL=[
+  {title:'Monge do Alvorecer',desc:'Medite 7 dias antes das 7h.',xp:300,gold:200,crystal:20,rarity:'epic'},
+  {title:'Corpo de Ferro',desc:'Todos os treinos da semana.',xp:250,gold:180,crystal:16,rarity:'rare'},
+  {title:'O Bibliófilo',desc:'Leia 30min/dia por 5 dias.',xp:150,gold:100,crystal:10,rarity:'common'},
+  {title:'Aquário Vivo',desc:'3L de água por 10 dias.',xp:180,gold:120,crystal:12,rarity:'rare'},
+  {title:'Guerreiro do Sono',desc:'7h+ por 5 noites.',xp:200,gold:140,crystal:14,rarity:'rare'},
+  {title:'Escriba das Sombras',desc:'Diário por 7 dias.',xp:210,gold:150,crystal:14,rarity:'rare'},
+  {title:'Grande Purificação',desc:'Dieta por 14 dias.',xp:400,gold:300,crystal:30,rarity:'epic'},
+  {title:'O Equilibrista',desc:'Todas missões por 3 dias.',xp:500,gold:400,crystal:40,rarity:'epic'},
+  {title:'Primeiro Passo',desc:'1 missão por 5 dias.',xp:80,gold:60,crystal:6,rarity:'common'},
+  {title:'Mente Afiada',desc:'Meditação+diário 5 dias.',xp:250,gold:180,crystal:18,rarity:'rare'},
+  {title:'Atleta Completo',desc:'Treino+mobilidade+dieta 3 dias.',xp:350,gold:250,crystal:25,rarity:'epic'},
+  {title:'Sem Vícios 7 Dias',desc:'Zero vícios por uma semana.',xp:600,gold:500,crystal:50,rarity:'epic'},
+  {title:'Caçador de Bosses',desc:'Derrote 3 Bosses semanais.',xp:800,gold:600,crystal:70,rarity:'epic'},
+  {title:'O Lendário',desc:'Streak de 30 dias.',xp:1000,gold:1000,crystal:100,rarity:'epic'},
+];
+
+const TITLES=[
+  {lv:1,title:'Novato Determinado',desc:'Toda jornada épica começa com um único passo.'},
+  {lv:3,title:'Escudeiro da Disciplina',desc:'Os primeiros hábitos brotam como raízes.'},
+  {lv:5,title:'Guerreiro em Formação',desc:'A armadura começa a tomar forma.'},
+  {lv:10,title:'Cavaleiro dos Hábitos',desc:'A constância virou natureza.'},
+  {lv:15,title:'Paladino da Constância',desc:'Luz e ferro fundidos em propósito.'},
+  {lv:20,title:'Arquiteto do Destino',desc:'Você molda a realidade com disciplina.'},
+  {lv:50,title:'Lendário — O Governante',desc:'Poucos chegam. Você transcendeu o ordinário.'},
+];
+
+const ACHIEVEMENTS=[
+  {id:'first',label:'Primeira Missão',icon:'⚔',desc:'Conclua sua primeira missão.',check:s=>s.habits.some(h=>h.totalDone>=1)},
+  {id:'streak3',label:'Aquecendo',icon:'🔥',desc:'3 dias de streak.',check:s=>s.globalStreak>=3},
+  {id:'streak7',label:'Semana Completa',icon:'🔥🔥',desc:'7 dias.',check:s=>s.globalStreak>=7},
+  {id:'streak30',label:'Mês Lendário',icon:'🔥🔥🔥',desc:'30 dias.',check:s=>s.globalStreak>=30},
+  {id:'lv5',label:'Guerreiro',icon:'⚔',desc:'Nível 5.',check:s=>s.level>=5},
+  {id:'lv10',label:'Cavaleiro',icon:'🏰',desc:'Nível 10.',check:s=>s.level>=10},
+  {id:'boss1',label:'Caçador de Dragões',icon:'🐉',desc:'Derrote seu primeiro Boss.',check:s=>s.kills>=1},
+  {id:'equip_rare',label:'Equipado',icon:'⚔️',desc:'Equipe um item Raro ou superior.',check:s=>Object.values(s.equipped).some(id=>id&&EQUIPMENT_DB.find(e=>e.id===id&&['rare','epic','legendary'].includes(e.rarity)))},
+  {id:'crystal50',label:'Colecionador',icon:'💎',desc:'Acumule 50 cristais.',check:s=>s.totalCrystalsEarned>=50},
+  {id:'gold500',label:'Rico',icon:'🪙',desc:'Acumule 500 gold total.',check:s=>s.totalGoldEarned>=500},
+  {id:'buy1',label:'Primeiro Gasto',icon:'🛒',desc:'Faça sua primeira compra.',check:s=>s.purchaseHistory.length>=1},
+  {id:'power50',label:'Força Bruta',icon:'💥',desc:'Alcance +50% de poder de equipamento.',check:s=>getEquipPower(s)>=50},
+];
+
+// ===================================================================
+// STATE
+// ===================================================================
+function getWeekStart(){const d=new Date();const day=d.getDay();const diff=d.getDate()-day+(day===0?-6:1);const m=new Date(d);m.setDate(diff);return m.toDateString();}
+
+const DEFAULT=()=>({
+  level:1,xp:0,totalXp:0,hp:100,maxHp:100,
+  gold:0,totalGoldEarned:0,
+  crystals:0,totalCrystalsEarned:0,
+  globalStreak:0,cleanStreak:0,daysActive:0,kills:0,
+  xpToday:0,goldToday:0,doneToday:0,badToday:0,
+  lastDay:null,history:[],purchaseHistory:[],bossKillHistory:[],
+  activeQuests:[],badHabitLog:{},
+  avatarData:null,
+  attributes:{
+    vit:{name:'Vitalidade',icon:'💪',val:10,streak:0,color:'#e74c3c'},
+    men:{name:'Mente',icon:'🧠',val:10,streak:0,color:'#3498db'},
+    dis:{name:'Disciplina',icon:'🔱',val:10,streak:0,color:'#9b59b6'},
+    ene:{name:'Energia',icon:'⚡',val:10,streak:0,color:'#f39c12'},
+    sab:{name:'Sabedoria',icon:'📖',val:10,streak:0,color:'#1abc9c'},
+    car:{name:'Carisma',icon:'🌟',val:10,streak:0,color:'#e67e22'},
+  },
+  habits:[
+    {id:'h1',name:'Treino / Academia',icon:'🏋️',xpBase:50,goldBase:30,attr:'vit',done:false,streak:0,totalDone:0},
+    {id:'h2',name:'Meditação',icon:'🧘',xpBase:30,goldBase:18,attr:'men',done:false,streak:0,totalDone:0},
+    {id:'h3',name:'Journaling / Diário',icon:'📓',xpBase:25,goldBase:15,attr:'sab',done:false,streak:0,totalDone:0},
+    {id:'h4',name:'Dormir 7h+',icon:'😴',xpBase:35,goldBase:20,attr:'vit',done:false,streak:0,totalDone:0},
+    {id:'h5',name:'Beber 3L de água',icon:'💧',xpBase:20,goldBase:12,attr:'ene',done:false,streak:0,totalDone:0},
+    {id:'h6',name:'Seguir a Dieta',icon:'🥗',xpBase:30,goldBase:18,attr:'vit',done:false,streak:0,totalDone:0},
+    {id:'h7',name:'Mobilidade / Alongamento',icon:'🤸',xpBase:25,goldBase:15,attr:'vit',done:false,streak:0,totalDone:0},
+    {id:'h8',name:'Leitura 30min',icon:'📚',xpBase:25,goldBase:15,attr:'sab',done:false,streak:0,totalDone:0},
+  ],
+  equipped:{weapon:'eq_iron_sword',armor:'eq_leather_armor',offhand:'eq_iron_shield',head:'eq_leather_helm',feet:'eq_boots_basic',legs:'eq_pants_basic',hands:'eq_gloves_basic'},
+  ownedEquip:['eq_iron_sword','eq_leather_armor','eq_iron_shield','eq_leather_helm','eq_boots_basic','eq_pants_basic','eq_gloves_basic'],
+  boss:{idx:0,currentHp:500,maxHp:500,weekStart:getWeekStart(),defeated:false},
+});
+
+let state=(()=>{try{const s=localStorage.getItem('lifeRPG_v3');if(s){const p=JSON.parse(s);const d=DEFAULT();for(const k in d)if(!(k in p))p[k]=d[k];if(!p.crystals)p.crystals=0;if(!p.totalCrystalsEarned)p.totalCrystalsEarned=0;if(!p.equipped)p.equipped=DEFAULT().equipped;if(!p.ownedEquip)p.ownedEquip=DEFAULT().ownedEquip;return p;}}catch(e){}return DEFAULT();})();
+
+let unlockedAch=JSON.parse(localStorage.getItem('lifeRPG_ach3')||'[]');
+let smithyFilter='all';
+let shopFilter2='all';
+
+function save(){localStorage.setItem('lifeRPG_v3',JSON.stringify(state));}
+
+// ===================================================================
+// EQUIPMENT FUNCTIONS
+// ===================================================================
+function getEquipPower(s=state){
+  let p=0;
+  for(const slot in s.equipped){
+    const id=s.equipped[slot];
+    if(id){const eq=EQUIPMENT_DB.find(e=>e.id===id);if(eq)p+=eq.power;}
+  }
+  return p;
+}
+function getEquipAtk(s=state){let a=0;for(const slot in s.equipped){const id=s.equipped[slot];if(id){const eq=EQUIPMENT_DB.find(e=>e.id===id);if(eq)a+=eq.atk;}}return a;}
+function getEquipDef(s=state){let d=0;for(const slot in s.equipped){const id=s.equipped[slot];if(id){const eq=EQUIPMENT_DB.find(e=>e.id===id);if(eq)d+=eq.def;}}return d;}
+
+function equipItem(equipId){
+  const eq=EQUIPMENT_DB.find(e=>e.id===equipId);
+  if(!eq)return;
+  if(!state.ownedEquip.includes(equipId)){showNotif('⚠️','Não possui','Forje este item primeiro!','red');return;}
+  state.equipped[eq.slot]=equipId;
+  save();renderEquipment();renderAll();
+  showNotif('⚔️','Equipado!',`${eq.emoji} ${eq.name} equipado! +${eq.power}% poder`,'gold');
+}
+
+function buyEquip(equipId){
+  const eq=EQUIPMENT_DB.find(e=>e.id===equipId);
+  if(!eq)return;
+  if(state.ownedEquip.includes(equipId)){showNotif('💎','Já possui','Você já tem este equipamento.','gold');return;}
+  if(state.crystals<eq.price){showNotif('💎','Cristais insuficientes!',`Precisa de ${eq.price} 💎. Você tem ${state.crystals}.`,'red');return;}
+  state.crystals-=eq.price;
+  state.ownedEquip.push(equipId);
+  state.equipped[eq.slot]=equipId;
+  save();renderAll();
+  checkAchievements();
+  showNotif('💎','Item Forjado!',`${eq.emoji} ${eq.name} forjado e equipado! +${eq.power}% poder de ataque`,'crystal');
+}
+
+// ===================================================================
+// BOSS
+// ===================================================================
+function checkBossWeek(){
+  const ws=getWeekStart();
+  if(state.boss.weekStart!==ws){
+    const ni=(state.boss.idx+1)%BOSSES.length;
+    const b=BOSSES[ni];
+    state.boss={idx:ni,currentHp:b.maxHp,maxHp:b.maxHp,weekStart:ws,defeated:false};
+    save();showNotif('🐉','Novo Boss!',`${b.name} surge das sombras!`,'red');
+  }
+}
+function getBoss(){return BOSSES[state.boss.idx];}
+
+function bossDmg(amount,source){
+  if(state.boss.defeated)return;
+  const boss=getBoss();
+  const power=getEquipPower();
+  const bonusMult=1+(power/100);
+  const dmg=Math.max(1,Math.floor(amount*bonusMult));
+  state.boss.currentHp=Math.max(0,state.boss.currentHp-dmg);
+  appendBLog(`<span class="blog-dmg">⚔ ${source} causou ${dmg} de dano (×${bonusMult.toFixed(2)} equip)!</span>`);
+  if(state.boss.currentHp<=0){
+    state.boss.defeated=true;state.kills++;
+    addXP(boss.xpR,true);addGold(boss.goldR,true);addCrystals(boss.crystalR);
+    state.bossKillHistory.unshift({name:boss.name,emoji:boss.emoji,date:new Date().toLocaleDateString('pt-BR'),xp:boss.xpR,gold:boss.goldR,crystal:boss.crystalR});
+    appendBLog(`<span class="blog-win">🏆 BOSS DERROTADO! +${boss.xpR}XP +${boss.goldR}Gold +${boss.crystalR}💎!</span>`);
+    showNotif('🏆','Boss Derrotado!',`${boss.emoji} ${boss.name} vencido!\n+${boss.xpR}XP +${boss.goldR}Gold +${boss.crystalR}💎`,'gold');
+    checkAchievements();
+  }
+  save();renderBoss();renderMini();
+}
+function bossAtk(habit){
+  if(state.boss.defeated){appendBLog(`<span style="color:var(--text2)">💀 Boss derrotado, mas você cedeu a: ${habit}</span>`);return;}
+  const boss=getBoss();
+  const def=getEquipDef();
+  const rawDmg=Math.floor(boss.atk*0.5+Math.random()*boss.atk*0.5);
+  const dmg=Math.max(1,rawDmg-Math.floor(def*0.3));
+  state.hp=Math.max(1,state.hp-dmg);
+  appendBLog(`<span class="blog-boss">👹 ${boss.name} ataca! (${habit}) → ${dmg} dano (DEF reduziu ${rawDmg-dmg})</span>`);
+  if(state.hp<=1)showNotif('💀','Perigo!','HP crítico! Compre uma Poção na Loja!','red');
+  save();renderBoss();renderStatus();
+}
+function appendBLog(html){const l=document.getElementById('boss-log');if(!l)return;l.innerHTML+=html+'\n';l.scrollTop=l.scrollHeight;}
+
+// ===================================================================
+// XP / GOLD / CRYSTALS
+// ===================================================================
+const XPL=lv=>Math.floor(100*Math.pow(1.4,lv-1));
+function getMult(){if(state.globalStreak>=30)return 2;if(state.globalStreak>=7)return 1.5;if(state.globalStreak>=3)return 1.2;return 1;}
+function addXP(n){const g=Math.floor(n*getMult());state.xp+=g;state.totalXp+=g;state.xpToday+=g;let lv=false;while(state.xp>=XPL(state.level)){state.xp-=XPL(state.level);state.level++;lv=true;state.maxHp+=10;state.hp=Math.min(state.hp+20,state.maxHp);}if(lv)showNotif('🏆','LEVEL UP!',`Nível ${state.level}! HP aumentou!`,'gold');return g;}
+function addGold(n){const g=Math.floor(n*getMult());state.gold+=g;state.totalGoldEarned+=g;state.goldToday+=g;return g;}
+function addCrystals(n){state.crystals+=n;state.totalCrystalsEarned+=n;return n;}
+
+// ===================================================================
+// HABITS
+// ===================================================================
+function toggleHabit(id){
+  const h=state.habits.find(x=>x.id===id);if(!h)return;
+  const mult=getMult();
+  if(h.done){
+    h.done=false;
+    const xr=Math.floor(h.xpBase*mult),gr=Math.floor(h.goldBase*mult);
+    state.xp=Math.max(0,state.xp-xr);state.totalXp=Math.max(0,state.totalXp-xr);state.xpToday=Math.max(0,state.xpToday-xr);
+    state.gold=Math.max(0,state.gold-gr);state.totalGoldEarned=Math.max(0,state.totalGoldEarned-gr);state.goldToday=Math.max(0,state.goldToday-gr);
+    state.doneToday=Math.max(0,state.doneToday-1);
+  }else{
+    h.done=true;h.totalDone++;state.doneToday++;
+    const xg=addXP(h.xpBase),gg=addGold(h.goldBase);
+    state.attributes[h.attr].val=Math.min(100,state.attributes[h.attr].val+1);
+    const baseAtk=Math.floor(state.attributes.dis.val*0.4+state.attributes.ene.val*0.3+state.level*2);
+    const dmg=Math.floor(baseAtk*0.6+state.attributes[h.attr].val*0.5+state.level*1.5);
+    bossDmg(dmg,h.name);
+    showNotif('⚡','Missão!',`${h.icon} ${h.name}\n+${xg}XP +${gg}Gold`,'gold');
+    checkAchievements();
+  }
+  save();renderAll();
+}
+
+function toggleBad(id){
+  const bh=BAD_HABITS.find(x=>x.id===id);if(!bh)return;
+  const el=document.getElementById('bh-'+id);
+  if(el&&el.classList.contains('punished')){el.classList.remove('punished');const c=el.querySelector('.hchk');if(c)c.innerHTML='';return;}
+  const lost=Math.max(1,Math.floor(state.gold*bh.goldP));
+  state.gold=Math.max(0,state.gold-lost);state.hp=Math.max(1,state.hp-bh.hpP);
+  state.cleanStreak=0;state.badToday++;state.badHabitLog[id]=(state.badHabitLog[id]||0)+1;
+  bossAtk(bh.name);
+  const fl=document.createElement('div');fl.className='penalty-flash';document.body.appendChild(fl);setTimeout(()=>fl.remove(),600);
+  if(el){el.classList.add('punished');const c=el.querySelector('.hchk');if(c)c.innerHTML='✕';}
+  showNotif('💀','Vício!',`${bh.icon} ${bh.name}\n-${lost}Gold -${bh.hpP}HP`,'red');
+  save();renderStatus();renderDashboard();renderBoss();renderMini();
+}
+
+function addCustomHabit(){
+  const name=document.getElementById('nh-name').value.trim();if(!name)return;
+  const xpBase=parseInt(document.getElementById('nh-xp').value)||20;
+  const goldBase=parseInt(document.getElementById('nh-gold').value)||10;
+  const attr=document.getElementById('nh-attr').value;
+  const icon=document.getElementById('nh-icon').value||'⚡';
+  state.habits.push({id:'c'+Date.now(),name,icon,xpBase,goldBase,attr,done:false,streak:0,totalDone:0});
+  document.getElementById('nh-name').value='';save();renderHabits();
+}
+
+// ===================================================================
+// NEW DAY
+// ===================================================================
+function confirmNewDay(){showModal('🌅 Novo Dia?','Isso registrará hoje, aplicará streak e resetará missões.',
+  [{label:'Sim!',action:'newDay()',cls:'btn'}]);}
+
+function newDay(){
+  closeModal();
+  const today=new Date().toDateString();
+  const done=state.habits.filter(h=>h.done).length;
+  state.history.push({day:today,xp:state.xpToday,gold:state.goldToday,done,total:state.habits.length});
+  if(state.history.length>60)state.history.shift();
+  if(done>0){
+    state.globalStreak++;state.daysActive++;state.cleanStreak++;
+    if(state.globalStreak%7===0){for(const k in state.attributes)state.attributes[k].val=Math.min(100,state.attributes[k].val+5);showNotif('✨','Streak!','7 dias! +5 em todos os atributos!','gold');}
+    state.habits.forEach(h=>{if(h.done){h.streak++;state.attributes[h.attr].streak++;}else h.streak=0;h.done=false;});
+  }else{
+    state.globalStreak=0;state.cleanStreak=0;
+    state.habits.forEach(h=>{h.done=false;h.streak=0;});
+  }
+  state.xpToday=0;state.goldToday=0;state.doneToday=0;state.badToday=0;state.badHabitLog={};state.lastDay=today;
+  checkBossWeek();checkAchievements();save();renderAll();
+  showNotif('🌅','Novo Dia!','A jornada continua!','gold');
+}
+
+// ===================================================================
+// SHOP (Gold)
+// ===================================================================
+function buyShopItem(id){
+  const item=SHOP_ITEMS.find(x=>x.id===id);if(!item)return;
+  if(state.gold<item.price){showNotif('🪙','Sem gold!',`Precisa de ${item.price}.`,'red');return;}
+  state.gold-=item.price;
+  state.purchaseHistory.unshift({name:item.name,emoji:item.emoji,price:item.price,date:new Date().toLocaleDateString('pt-BR')});
+  if(item.effect==='heal30'){state.hp=Math.min(state.maxHp,state.hp+30);showNotif('🧪','Curado!','+30 HP!','gold');}
+  else if(item.effect==='healFull'){state.hp=state.maxHp;showNotif('⚗️','HP Total!','Completamente restaurado!','gold');}
+  else if(item.effect==='xp100'){addXP(100);showNotif('✨','XP!','+100 XP!','gold');}
+  else if(item.effect==='attrBoost'){for(const k in state.attributes)state.attributes[k].val=Math.min(100,state.attributes[k].val+2);showNotif('🎓','Upgrade!','+2 todos atributos!','gold');}
+  else showNotif('🛒','Comprado!',`${item.emoji} ${item.name} — aproveite!`,'gold');
+  checkAchievements();save();renderAll();
+}
+
+// ===================================================================
+// QUESTS
+// ===================================================================
+function generateQuests(){
+  const pool=[...QUEST_POOL].sort(()=>Math.random()-.5).slice(0,5);
+  const c=document.getElementById('quests-list');
+  c.innerHTML=pool.map(q=>{
+    const rc=`quest-${q.rarity}`;const rl={epic:'ÉPICA',rare:'RARA',common:'COMUM'}[q.rarity];const rcl=`r-${q.rarity}`;
+    return `<div class="${rc} quest-card"><div class="qt">${q.title}</div><div class="qd">${q.desc}</div>
+    <div class="qf"><span class="qrarity ${rcl}">⬥ ${rl}</span>
+    <div class="qrew"><span class="qxp">+${q.xp}XP</span><span class="qgold">+${q.gold}🪙</span><span class="qcrystal">+${q.crystal}💎</span>
+    <button class="btn btn-sm" onclick="acceptQuest(${JSON.stringify(q).split('"').join("'")})">Aceitar</button></div></div></div>`;
+  }).join('');
+}
+
+function acceptQuest(q){
+  if(state.activeQuests.find(a=>a.title===q.title)){showNotif('⚠️','Já ativa!','','gold');return;}
+  state.activeQuests.push({...q,accepted:new Date().toLocaleDateString('pt-BR')});
+  save();renderActiveQuests();showNotif('🗺️','Quest!',`"${q.title}" aceita!`,'gold');
+}
+function completeQuest(i){
+  const q=state.activeQuests[i];
+  addXP(q.xp);addGold(q.gold);addCrystals(q.crystal);
+  state.activeQuests.splice(i,1);
+  showNotif('🏆','Quest!',`+${q.xp}XP +${q.gold}Gold +${q.crystal}💎`,'gold');
+  checkAchievements();save();renderAll();
+}
+function renderActiveQuests(){
+  const c=document.getElementById('active-quests');if(!c)return;
+  if(!state.activeQuests.length){c.innerHTML='<div style="font-size:13px;color:var(--text2);font-style:italic">Nenhuma ativa.</div>';return;}
+  c.innerHTML=state.activeQuests.map((q,i)=>`<div class="quest-card quest-${q.rarity}"><div class="qt">${q.title}</div><div class="qd">${q.desc}</div>
+  <div class="qf"><span style="font-size:11px;color:var(--text2)">${q.accepted}</span>
+  <div class="qrew"><span class="qxp">+${q.xp}XP</span><span class="qgold">+${q.gold}🪙</span><span class="qcrystal">+${q.crystal}💎</span>
+  <button class="btn btn-sm" onclick="completeQuest(${i})">✓</button></div></div></div>`).join('');
+}
+
+// ===================================================================
+// ACHIEVEMENTS
+// ===================================================================
+function checkAchievements(){
+  ACHIEVEMENTS.forEach(a=>{
+    if(!unlockedAch.includes(a.id)&&a.check(state)){
+      unlockedAch.push(a.id);localStorage.setItem('lifeRPG_ach3',JSON.stringify(unlockedAch));
+      showNotif('🏆',`Conquista: ${a.label}!`,a.desc,'gold');
+    }
+  });
+}
+
+// ===================================================================
+// AVATAR
+// ===================================================================
+function handleAvatarUpload(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    state.avatarData=e.target.result;save();
+    applyAvatar(e.target.result);
+    showNotif('📷','Foto atualizada!','Seu guerreiro agora tem um rosto!','gold');
+  };
+  reader.readAsDataURL(file);
+}
+function applyAvatar(data){
+  const img=document.getElementById('avatar-img');
+  const ph=document.getElementById('avatar-placeholder');
+  const eb=document.getElementById('avatar-edit-btn');
+  const pi=document.getElementById('char-portrait-img');
+  const pe=document.getElementById('char-portrait-emoji');
+  if(data){
+    if(img){img.src=data;img.style.display='block';}
+    if(ph)ph.style.display='none';
+    if(eb)eb.style.display='flex';
+    if(pi){pi.src=data;pi.style.display='block';}
+    if(pe)pe.style.display='none';
+  }
+}
+
+// ===================================================================
+// RADAR
+// ===================================================================
+function drawRadar(){
+  const svg=document.getElementById('radar-svg');if(!svg)return;
+  const cx=130,cy=130,r=88;
+  const attrs=Object.values(state.attributes);const n=attrs.length;
+  const pts=attrs.map((a,i)=>{const ag=(Math.PI*2*i/n)-Math.PI/2;const p=a.val/100;return{x:cx+r*p*Math.cos(ag),y:cy+r*p*Math.sin(ag),lx:cx+(r+22)*Math.cos(ag),ly:cy+(r+22)*Math.sin(ag),a};});
+  let html='';
+  [.2,.4,.6,.8,1].forEach(p=>{const ps=attrs.map((_,i)=>{const ag=(Math.PI*2*i/n)-Math.PI/2;return`${cx+r*p*Math.cos(ag)},${cy+r*p*Math.sin(ag)}`;}).join(' ');html+=`<polygon points="${ps}" fill="none" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>`;});
+  attrs.forEach((_,i)=>{const ag=(Math.PI*2*i/n)-Math.PI/2;html+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(ag)}" y2="${cy+r*Math.sin(ag)}" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>`;});
+  const poly=pts.map(p=>`${p.x},${p.y}`).join(' ');
+  html+=`<polygon points="${poly}" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.55)" stroke-width="1.5"/>`;
+  pts.forEach(p=>{html+=`<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="${p.a.color}" stroke="var(--bg)" stroke-width="1.5"/>`;});
+  pts.forEach(p=>{html+=`<text x="${p.lx}" y="${p.ly}" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="rgba(224,212,186,0.6)" font-family="Cinzel,serif">${p.a.icon}${p.a.val}</text>`;});
+  svg.innerHTML=html;
+}
+
+// ===================================================================
+// RENDER FUNCTIONS
+// ===================================================================
+function getTitle(){let t=TITLES[0];for(const tt of TITLES){if(state.level>=tt.lv)t=tt;}return t;}
+function getPlayerStats(){const a=state.attributes;return{atk:Math.floor(a.dis.val*.4+a.ene.val*.3+state.level*2)+getEquipAtk(),def:Math.floor(a.vit.val*.4+a.men.val*.2+state.level)+getEquipDef()};}
+
+function renderStatus(){
+  const lv=state.level,xpN=XPL(lv);
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const sw=(id,st,v)=>{const e=document.getElementById(id);if(e)e.style[st]=v;};
+  s('hs-hp',`${state.hp}/${state.maxHp}`);s('hs-xp',`${state.xp}/${xpN}`);
+  s('hs-gold-lbl',state.gold);s('hs-crystal-lbl',state.crystals);
+  s('hs-gold-big',state.gold);s('hs-crystal-big',state.crystals);
+  s('hs-streak',state.globalStreak);s('hs-level',state.level);
+  const pow=getEquipPower();s('hs-power',`+${pow}%`);
+  sw('hs-hp-bar','width',Math.min(100,state.hp/state.maxHp*100)+'%');
+  sw('hs-xp-bar','width',Math.min(100,state.xp/xpN*100)+'%');
+  sw('hs-gold-bar','width',Math.min(100,state.gold/Math.max(state.gold,500)*100)+'%');
+  sw('hs-crystal-bar','width',Math.min(100,state.crystals/Math.max(state.crystals,100)*100)+'%');
+}
+
+function renderDashboard(){
+  const t=getTitle();
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  s('d-title',t.title);s('d-desc',t.desc);
+  s('d-total-xp',state.totalXp);s('d-gold',state.gold);s('d-crystals',state.crystals);s('d-kills',state.kills);
+  s('d-streak',state.globalStreak);s('d-mult',`×${getMult().toFixed(1)}`);
+  const pow=getEquipPower();s('d-power',`+${pow}%`);
+  const top=Object.values(state.attributes).sort((a,b)=>b.val-a.val)[0];
+  s('d-top-attr',`${top.icon} ${top.name}`);s('d-top-val',`${top.val} pontos`);
+  const boss=getBoss();const bp=((state.boss.currentHp/state.boss.maxHp)*100).toFixed(0);
+  s('d-boss-status',state.boss.defeated?`✅ ${boss.name} derrotado!`:`${boss.emoji} ${boss.name} — ${bp}% HP`);
+  s('d-crystal-big',state.crystals);
+  const prev=document.getElementById('d-preview');
+  if(prev)prev.innerHTML=state.habits.slice(0,5).map(h=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04)"><span>${h.done?'✅':'○'}</span><span style="font-size:13px;color:${h.done?'var(--text2)':'var(--text)'};text-decoration:${h.done?'line-through':'none'}">${h.icon} ${h.name}</span><span style="margin-left:auto;font-size:11px;color:var(--gold)">+${h.xpBase}XP</span><span style="font-size:11px;color:var(--amber2)">+${h.goldBase}🪙</span></div>`).join('');
+}
+
+function renderEquipment(){
+  const left=document.getElementById('equip-left');
+  const right=document.getElementById('equip-right');
+  if(!left||!right)return;
+  const leftSlots=SLOT_CONFIG.filter(s=>s.side==='left');
+  const rightSlots=SLOT_CONFIG.filter(s=>s.side==='right');
+  const renderSlot=sc=>{
+    const eqId=state.equipped[sc.slot];
+    const eq=eqId?EQUIPMENT_DB.find(e=>e.id===eqId):null;
+    const rarityClass=eq?`slot-${eq.rarity}`:'';
+    return `<div class="equip-slot ${eq?'equipped':''} ${rarityClass}" onclick="openEquipModal('${sc.slot}')">
+      <div class="slot-icon">${eq?eq.emoji:sc.emoji}</div>
+      <div class="slot-info">
+        <div class="slot-name">${sc.label}</div>
+        <div class="slot-item-name">${eq?eq.name:'Vazio'}</div>
+        ${eq?`<div class="slot-stats">ATK+${eq.atk} DEF+${eq.def} PWR+${eq.power}%</div>`:''}
+      </div>
+    </div>`;
+  };
+  left.innerHTML=leftSlots.map(renderSlot).join('');
+  right.innerHTML=rightSlots.map(renderSlot).join('');
+  const pow=getEquipPower();
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  s('ep-power',`+${pow}%`);
+  const ps=getPlayerStats();
+  s('cs-atk',ps.atk);s('cs-def',ps.def);s('cs-pow',`+${pow}%`);
+  s('b-atk',ps.atk);s('b-def',ps.def);s('b-maxhp',state.maxHp);s('b-pow',`+${pow}%`);
+}
+
+function openEquipModal(slot){
+  const sc=SLOT_CONFIG.find(s=>s.slot===slot);
+  const owned=state.ownedEquip.map(id=>EQUIPMENT_DB.find(e=>e.id===id)).filter(e=>e&&e.slot===slot);
+  const rarityOrder={common:0,uncommon:1,rare:2,epic:3,legendary:4};
+  owned.sort((a,b)=>rarityOrder[b.rarity]-rarityOrder[a.rarity]);
+  const currentId=state.equipped[slot];
+  let html=`<p style="font-size:13px;color:var(--text2);margin-bottom:12px;font-style:italic">Escolha um item para equipar no slot <strong style="color:var(--gold)">${sc.label}</strong>:</p>`;
+  if(!owned.length)html+='<div style="color:var(--text2);font-style:italic;font-size:13px">Nenhum item para este slot. Forje no Ferreiro!</div>';
+  else html+=owned.map(eq=>{
+    const isEq=eq.id===currentId;
+    const rmap={common:'Comum',uncommon:'Incomum',rare:'Raro',epic:'Épico',legendary:'Lendário'};
+    return `<div onclick="equipItem('${eq.id}');closeModal();" style="display:flex;align-items:center;gap:10px;padding:9px 11px;background:${isEq?'rgba(201,168,76,.1)':'rgba(0,0,0,.4)'};border:1px solid ${isEq?'rgba(201,168,76,.4)':'rgba(255,255,255,.05)'};border-radius:6px;margin-bottom:6px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='${isEq?'rgba(201,168,76,.4)':'rgba(255,255,255,.05)'}'">
+      <span style="font-size:24px">${eq.emoji}</span>
+      <div style="flex:1"><div style="font-family:'Cinzel',serif;font-size:12px;color:${isEq?'var(--gold2)':'var(--text)'}">${eq.name} ${isEq?'✓':''}</div>
+      <div style="font-size:11px;color:var(--text2)">${rmap[eq.rarity]} · ATK+${eq.atk} DEF+${eq.def} PWR+${eq.power}%</div></div>
+    </div>`;
+  }).join('');
+  showModal(`${sc.emoji} ${sc.label}`,null,null,html);
+}
+
+function renderHabits(){
+  const mult=getMult();
+  const l=document.getElementById('habits-list');
+  if(l)l.innerHTML=state.habits.map(h=>`<div class="habit-item ${h.done?'done':''}" onclick="toggleHabit('${h.id}')">
+    <div class="hchk">${h.done?'✓':''}</div>
+    <div class="hi"><div class="hn">${h.icon} ${h.name}</div><div class="hm">${state.attributes[h.attr].icon} ${state.attributes[h.attr].name} · 🔥${h.streak}d · ✅${h.totalDone}</div></div>
+    <div class="hr2"><div class="hxp">+${Math.floor(h.xpBase*mult)}XP</div><div class="hgold">+${Math.floor(h.goldBase*mult)}🪙</div>${mult>1?`<div style="font-size:10px;color:var(--amber2)">×${mult.toFixed(1)}</div>`:''}</div>
+  </div>`).join('');
+  const dn=state.habits.filter(h=>h.done).length;
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  s('xp-today',state.xpToday);s('gold-today',state.goldToday);s('done-ct',dn);s('total-ct',state.habits.length);
+  const d=document.getElementById('habits-date');
+  if(d)d.textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+}
+
+function renderBadHabits(){
+  const l=document.getElementById('bad-habits-list');if(!l)return;
+  l.innerHTML=BAD_HABITS.map(bh=>{
+    const cnt=state.badHabitLog[bh.id]||0;
+    return `<div class="habit-item bad-h ${cnt>0?'punished':''}" id="bh-${bh.id}" onclick="toggleBad('${bh.id}')">
+      <div class="hchk">${cnt>0?'✕':''}</div>
+      <div class="hi"><div class="hn">${bh.icon} ${bh.name}</div><div class="hm" style="color:var(--red3)">-${Math.floor(bh.goldP*100)}% Gold · -${bh.hpP} HP · Boss+ATK</div></div>
+      <div class="hr2"><div class="hpen">-${Math.floor(bh.goldP*100)}%🪙</div><div class="hpen">-${bh.hpP}❤</div></div>
+    </div>`;
+  }).join('');
+  const st=document.getElementById('dark-stats');
+  if(st){const tot=Object.values(state.badHabitLog).reduce((a,b)=>a+b,0);st.innerHTML=`Vícios hoje: <strong style="color:var(--red3)">${tot}</strong> · Streak limpo: <strong style="color:var(--gold2)">${state.cleanStreak} dias</strong>`;}
+}
+
+function renderBoss(){
+  const boss=getBoss();const pct=(state.boss.currentHp/state.boss.maxHp*100).toFixed(1);
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const sw=(id,st,v)=>{const e=document.getElementById(id);if(e)e.style[st]=v;};
+  s('boss-name',boss.name);s('boss-title-txt',boss.title);s('boss-sprite',boss.emoji);
+  s('boss-hp-lbl',`${state.boss.currentHp}/${state.boss.maxHp}`);sw('boss-hp-fill','width',pct+'%');
+  const ws=new Date(getWeekStart());ws.setDate(ws.getDate()+7);
+  const diff=ws-new Date();const days=Math.floor(diff/(86400000));const hrs=Math.floor((diff%86400000)/3600000);
+  s('boss-timer',`Novo Boss em: ${days}d ${hrs}h · Derrotados: ${state.kills}`);
+  const h=document.getElementById('boss-history');
+  if(h){if(!state.bossKillHistory.length){h.innerHTML='<div style="font-size:13px;color:var(--text2);font-style:italic">Nenhum ainda.</div>';return;}
+  h.innerHTML=state.bossKillHistory.slice(0,5).map(b=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)"><span style="font-size:18px">${b.emoji}</span><div><div style="font-family:'Cinzel',serif;font-size:12px">${b.name}</div><div style="font-size:11px;color:var(--text2)">${b.date}</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--gold)">+${b.xp}XP</div><div style="font-size:11px;color:var(--amber2)">+${b.gold}🪙</div><div style="font-size:11px;color:var(--crystal)">+${b.crystal||0}💎</div></div></div>`).join('');}
+}
+
+function renderMini(){
+  const boss=getBoss();const pct=(state.boss.currentHp/state.boss.maxHp*100).toFixed(1);
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  s('bm-name',state.boss.defeated?'✅ Boss Derrotado':boss.name);
+  s('bm-hp-lbl',`${state.boss.currentHp}/${state.boss.maxHp}`);
+  s('bm-emoji',boss.emoji);
+  const f=document.getElementById('bm-fill');if(f)f.style.width=pct+'%';
+}
+
+function renderSmithy(){
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  s('smithy-crystals',state.crystals);
+  const grid=document.getElementById('smithy-grid');if(!grid)return;
+  const rarityOrder={common:0,uncommon:1,rare:2,epic:3,legendary:4};
+  const items=EQUIPMENT_DB.filter(e=>!e.starter&&(smithyFilter==='all'||e.slot===smithyFilter)).sort((a,b)=>rarityOrder[a.rarity]-rarityOrder[b.rarity]);
+  const rmap={common:'Comum',uncommon:'Incomum',rare:'Raro',epic:'Épico',legendary:'Lendário'};
+  grid.innerHTML=items.map(eq=>{
+    const owned=state.ownedEquip.includes(eq.id);
+    const cant=state.crystals<eq.price&&!owned;
+    const slotName=SLOT_CONFIG.find(s=>s.slot===eq.slot)?.label||eq.slot;
+    return `<div class="smithy-item" style="opacity:${cant?'.4':'1'}">
+      <div class="si-rarity-badge rb-${eq.rarity} r-${eq.rarity}">${rmap[eq.rarity]}</div>
+      <div class="si-emoji">${eq.emoji}</div>
+      <div class="si-name">${eq.name}</div>
+      <div class="si-type">${slotName} · ${eq.desc}</div>
+      <div class="si-stats">⚔ ATK +${eq.atk} · 🛡 DEF +${eq.def}<br>💥 Poder +${eq.power}%</div>
+      <div class="si-price">💎 ${eq.price}</div>
+      ${owned?`<button class="btn btn-sm" onclick="equipItem('${eq.id}');switchTab('character')" style="margin-top:2px">⚔ Equipar</button>`:
+      `<button class="btn btn-sm btn-crystal" onclick="buyEquip('${eq.id}')" ${cant?'disabled style="opacity:.5;cursor:not-allowed"':''}>Forjar</button>`}
+    </div>`;
+  }).join('');
+  const owned=document.getElementById('owned-equip-list');
+  if(owned){
+    const ownedItems=state.ownedEquip.map(id=>EQUIPMENT_DB.find(e=>e.id===id)).filter(Boolean);
+    if(!ownedItems.length){owned.innerHTML='<div style="font-size:13px;color:var(--text2);font-style:italic">Nenhum item forjado.</div>';return;}
+    owned.innerHTML=ownedItems.map(eq=>{
+      const isEq=Object.values(state.equipped).includes(eq.id);
+      return `<div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+        <span style="font-size:18px">${eq.emoji}</span>
+        <div style="flex:1"><div style="font-family:'Cinzel',serif;font-size:12px;color:var(--text)">${eq.name} ${isEq?'<span style="color:var(--gold2);font-size:10px">✓ Equipado</span>':''}</div>
+        <div style="font-size:11px;color:var(--text2)">ATK+${eq.atk} DEF+${eq.def} PWR+${eq.power}%</div></div>
+        ${!isEq?`<button class="btn btn-sm" onclick="equipItem('${eq.id}')">Equipar</button>`:''}
+      </div>`;
+    }).join('');
+  }
+}
+
+function renderShop(){
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  s('shop-gold',state.gold);
+  const grid=document.getElementById('shop-grid');if(!grid)return;
+  const items=SHOP_ITEMS.filter(i=>shopFilter2==='all'||i.cat===shopFilter2);
+  const rmap={common:'Comum',uncommon:'Incomum',rare:'Raro',epic:'Épico',legendary:'Lendário'};
+  grid.innerHTML=items.map(item=>{
+    const cant=state.gold<item.price;
+    return `<div class="shop-item ${cant?'cant-afford':''}" onclick="${cant?'':(`buyShopItem('${item.id}')`)}" >
+      <div class="si-rarity-badge rb-${item.rarity} r-${item.rarity}" style="position:absolute;top:7px;right:7px;font-size:9px;font-family:'Cinzel',serif;letter-spacing:.08em;padding:2px 7px;border-radius:14px;">${rmap[item.rarity]}</div>
+      <div class="si2-emoji">${item.emoji}</div>
+      <div class="si2-name">${item.name}</div>
+      <div class="si2-desc">${item.desc}</div>
+      <div class="si2-price">🪙 ${item.price}</div>
+    </div>`;
+  }).join('');
+  const hist=document.getElementById('shop-history');
+  if(hist){if(!state.purchaseHistory.length){hist.innerHTML='<div style="font-size:13px;color:var(--text2);font-style:italic">Nenhuma compra.</div>';return;}
+  hist.innerHTML=state.purchaseHistory.slice(0,15).map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)"><span>${p.emoji}</span><span style="flex:1;font-size:13px">${p.name}</span><span style="font-size:11px;color:var(--text2)">${p.date}</span><span style="font-family:'Cinzel',serif;font-size:12px;color:var(--amber2)">-${p.price}🪙</span></div>`).join('');}
+}
+
+function renderAttributes(){
+  const l=document.getElementById('attr-list');
+  if(l)l.innerHTML=Object.values(state.attributes).map(a=>`<div class="attr-row"><div class="aicon">${a.icon}</div><div class="aname">${a.name}</div><div class="abw"><div class="ab" style="width:${a.val}%;background:${a.color}"></div></div><div class="aval">${a.val}</div><div class="astrk">🔥${a.streak}d</div></div>`).join('');
+  drawRadar();
+}
+
+function renderProgress(){
+  const xpc=document.getElementById('xp-chart');
+  if(xpc){if(!state.history.length){xpc.innerHTML='<div style="font-size:13px;color:var(--text2);font-style:italic">Complete o primeiro dia.</div>';}
+  else{const mx=Math.max(...state.history.map(h=>h.xp),1);xpc.innerHTML=state.history.slice(-14).map(h=>`<div class="bch-row"><div class="bch-lbl">${h.day.split(' ').slice(1,3).join(' ')}</div><div class="bch-bar"><div class="bch-fill" style="width:${(h.xp/mx*100).toFixed(1)}%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></div></div><div class="bch-val">${h.xp}</div></div>`).join('');}}
+  const cc=document.getElementById('completion-chart');
+  if(cc)cc.innerHTML=state.habits.slice(0,8).map(h=>{const p=state.daysActive>0?Math.min(100,Math.floor(h.totalDone/Math.max(1,state.daysActive)*100)):0;return`<div class="bch-row"><div class="bch-lbl">${h.icon} ${h.name.split(' ')[0]}</div><div class="bch-bar"><div class="bch-fill" style="width:${p}%;background:${state.attributes[h.attr].color}"></div></div><div class="bch-val">${p}%</div></div>`;}).join('');
+  const al=document.getElementById('achievements-list');
+  if(al)al.innerHTML=ACHIEVEMENTS.map(a=>{const done=unlockedAch.includes(a.id);return`<div class="ach-item" style="opacity:${done?1:.3}"><div style="font-size:16px;width:26px;text-align:center">${a.icon}</div><div style="flex:1"><div style="font-family:'Cinzel',serif;font-size:12px;color:${done?'var(--gold2)':'var(--text2)'}">${a.label}</div><div style="font-size:11px;color:var(--text2)">${a.desc}</div></div>${done?'<div style="color:var(--green3);font-size:12px">✓</div>':''}</div>`;}).join('');
+}
+
+function renderAll(){
+  renderStatus();renderDashboard();renderHabits();renderBadHabits();
+  renderBoss();renderMini();renderEquipment();renderSmithy();renderShop();
+  renderAttributes();renderProgress();renderActiveQuests();
+}
+
+// ===================================================================
+// MODAL
+// ===================================================================
+function showModal(title,body,buttons=[],htmlBody=null){
+  document.getElementById('modal-title').textContent=title||'';
+  if(htmlBody)document.getElementById('modal-body').innerHTML=htmlBody;
+  else document.getElementById('modal-body').textContent=body||'';
+  document.getElementById('modal-footer').innerHTML=(buttons||[]).map(b=>`<button class="btn ${b.cls||''}" onclick="${b.action}">${b.label}</button>`).join('');
+  document.getElementById('modal-overlay').classList.add('show');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('show');}
+document.getElementById('modal-overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+// ===================================================================
+// NOTIFICATION
+// ===================================================================
+let nt;
+function showNotif(icon,title,text,type='gold'){
+  clearTimeout(nt);
+  const el=document.getElementById('notif');
+  el.className=`notif notif-${type}`;
+  document.getElementById('notif-icon').textContent=icon;
+  document.getElementById('notif-title').textContent=title;
+  document.getElementById('notif-text').textContent=text;
+  el.classList.add('show');nt=setTimeout(()=>el.classList.remove('show'),4000);
+}
+
+// ===================================================================
+// TABS
+// ===================================================================
+function switchTab(panelId){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const p=document.getElementById('panel-'+panelId);if(p)p.classList.add('active');
+  const t=document.querySelector(`[data-panel="${panelId}"]`);if(t)t.classList.add('active');
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab');if(!t)return;switchTab(t.dataset.panel);
+});
+
+// Smithy filter
+document.getElementById('smithy-filter').addEventListener('click',e=>{
+  const b=e.target.closest('.sf-btn');if(!b||!b.dataset.scat)return;
+  document.querySelectorAll('#smithy-filter .sf-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');smithyFilter=b.dataset.scat;renderSmithy();
+});
+
+// Shop filter
+document.getElementById('shop-filter').addEventListener('click',e=>{
+  const b=e.target.closest('.sf-btn');if(!b||!b.dataset.scat2)return;
+  document.querySelectorAll('#shop-filter .sf-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');shopFilter2=b.dataset.scat2;renderShop();
+});
+
+// ===================================================================
+// EXPORT / RESET
+// ===================================================================
+function exportData(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`life-rpg-cassio-${new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')}.json`;
+  a.click();showNotif('📤','Exportado!','Backup salvo!','gold');
+}
+function confirmReset(){showModal('⚠️ Resetar?','TODO o progresso será perdido!',[{label:'Cancelar',action:'closeModal()'},{label:'Resetar!',action:'doReset()',cls:'btn-red'}]);}
+function doReset(){closeModal();localStorage.removeItem('lifeRPG_v3');localStorage.removeItem('lifeRPG_ach3');state=DEFAULT();unlockedAch=[];generateQuests();renderAll();showNotif('🔄','Reset!','Nova jornada!','gold');}
+
+// ===================================================================
+// INIT
+// ===================================================================
+checkBossWeek();
+if(state.avatarData)applyAvatar(state.avatarData);
+generateQuests();
+renderAll();
+if(state.totalXp===0&&state.gold===0)setTimeout(()=>showNotif('⚔','Bem-vindo, Guerreiro!','Sua lenda começa agora! Complete missões para atacar o Boss!','gold'),600);
+</script>
+</body>
+</html>
